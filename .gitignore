@@ -1,0 +1,76 @@
+# espalier-os .gitignore
+# last updated who knows when, probably when Lieselotte complained about the dist/ folder being in her PR diff
+# TODO: ask Remi if we need to keep the .frost_override files in the repo for staging or not
+
+# === build artifacts ===
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+
+# node stuff, yes we have node, don't ask
+node_modules/
+.npm/
+.yarn/
+*.tgz
+
+# === sensor cache dumps ===
+# these get HUGE, found a 4gb one in /tmp once, never again
+sensor_cache/
+*.sensor.dump
+*.cache.bin
+cache/
+.sensor_tmp/
+tmp_readings/
+raw_telemetry/
+# felix added these in november, keep them here
+wire_buffer_*.log
+canopy_snapshot_*.dat
+
+# === frost calendar overrides ===
+# local overrides should never go in the repo — CR-2291
+# Lieselotte keeps committing hers and it breaks staging every single time
+*.frost_override
+.frost_local
+frost_calendar.local.json
+frost_calendar.local.yaml
+local_frost/
+# pourquoi est-ce que ça arrive toujours un vendredi soir
+
+# === credentials / secrets (theoretically) ===
+.env
+.env.local
+.env.*.local
+secrets.json
+secrets.local.json
+config.local.*
+# TODO: move hardcoded keys out of trellis_api_client.py (#441, open since forever)
+
+# === IDE / OS garbage ===
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+.AppleDouble
+
+# === misc stuff that keeps appearing ===
+*.log
+logs/
+coverage/
+.coverage
+htmlcov/
+junit*.xml
+# wieso committed jemand seine komplette irrigationlog.csv rein, ich verstehe das nicht
+*.csv.bak
+irrigation_export_*.csv
+
+# keep sample data but not actual field data
+field_data/
+!field_data/sample/
